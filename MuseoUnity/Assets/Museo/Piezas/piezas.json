@@ -1,0 +1,140 @@
+[
+  {
+    "nombre": "CabezaClava",
+    "carpeta": "01_cabeza_clava",
+    "tris_original": 1250,
+    "tris": 1250,
+    "medida_objetivo_m": 0.78,
+    "eje": "l",
+    "factor": 0.010027285755815437,
+    "tam_m": [
+      0.4391,
+      0.9642,
+      0.4931
+    ],
+    "texturas": {
+      "albedo": "CabezaClava_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "Lanzon",
+    "carpeta": "02_lanzon_monolitico",
+    "tris_original": 840,
+    "tris": 840,
+    "medida_objetivo_m": 4.54,
+    "eje": "h",
+    "factor": 0.03930863161488265,
+    "tam_m": [
+      0.612,
+      0.836,
+      4.54
+    ],
+    "texturas": {
+      "albedo": "Lanzon_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "BotellaNasca",
+    "carpeta": "03_botella_nasca",
+    "tris_original": 10794,
+    "tris": 10794,
+    "medida_objetivo_m": 0.18,
+    "eje": "h",
+    "factor": 0.03611599333836136,
+    "tam_m": [
+      0.1518,
+      0.1527,
+      0.18
+    ],
+    "texturas": {
+      "albedo": "BotellaNasca_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "BotellaSilbadora",
+    "carpeta": "04_botella_silbadora_doble_cuerpo",
+    "tris_original": 152710,
+    "tris": 80000,
+    "medida_objetivo_m": 0.2,
+    "eje": "h",
+    "factor": 0.05599055518207493,
+    "tam_m": [
+      0.2653,
+      0.1272,
+      0.2
+    ],
+    "texturas": {
+      "albedo": "BotellaSilbadora_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "VasijaAntropomorfa",
+    "carpeta": "05_vasija_antropomorfa",
+    "tris_original": 299996,
+    "tris": 80000,
+    "medida_objetivo_m": 0.234,
+    "eje": "h",
+    "factor": 0.0009998162762068822,
+    "tam_m": [
+      0.1265,
+      0.122,
+      0.234
+    ],
+    "texturas": {
+      "albedo": "VasijaAntropomorfa_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "VasijaJineteLlama",
+    "carpeta": "06_vasija_jinete_llama",
+    "tris_original": 5574,
+    "tris": 5574,
+    "medida_objetivo_m": 0.22,
+    "eje": "h",
+    "factor": 1.0011512926179016,
+    "tam_m": [
+      0.2431,
+      0.0916,
+      0.22
+    ],
+    "texturas": {
+      "albedo": "VasijaJineteLlama_albedo.jpg",
+      "normal": "VasijaJineteLlama_normal.png",
+      "mr": "VasijaJineteLlama_mr.png"
+    }
+  },
+  {
+    "nombre": "CantaroChimuInca",
+    "carpeta": "07_cantaro_chimu_inca",
+    "tris_original": 1441,
+    "tris": 1441,
+    "medida_objetivo_m": 0.23,
+    "eje": "h",
+    "factor": 0.08766918047589586,
+    "tam_m": [
+      0.2556,
+      0.2016,
+      0.23
+    ],
+    "texturas": {
+      "albedo": "CantaroChimuInca_albedo.jpg"
+    }
+  },
+  {
+    "nombre": "AribaloInca",
+    "carpeta": "08_aribalo_inca",
+    "tris_original": 74334,
+    "tris": 74334,
+    "medida_objetivo_m": 0.22,
+    "eje": "h",
+    "factor": 0.05674067893995325,
+    "tam_m": [
+      0.1638,
+      0.205,
+      0.22
+    ],
+    "texturas": {
+      "albedo": "AribaloInca_albedo.jpg"
+    }
+  }
+]

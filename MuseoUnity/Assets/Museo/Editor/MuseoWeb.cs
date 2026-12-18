@@ -1,0 +1,48 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace Museo.EditorTools
+{
+    /// Compila el museo para navegador: Museo ▸ Compilar para la web.
+    /// Salida: MuseoUnity/Build/Web (abrir con un servidor HTTP, no con file://).
+    public static class MuseoWeb
+    {
+        public const string Salida = "Build/Web";
+
+        [MenuItem("Museo/Compilar para la web")]
+        public static string Compilar()
+        {
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
+
+            PlayerSettings.companyName = "ESAN Investigación";
+            PlayerSettings.productName = "Museo Digital del Antiguo Perú";
+            // Gzip + descompresión en el navegador: funciona en cualquier servidor estático
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.None;
+            PlayerSettings.WebGL.template = "APPLICATION:Default";
+            PlayerSettings.defaultWebScreenWidth = 1280;
+            PlayerSettings.defaultWebScreenHeight = 720;
+            PlayerSettings.runInBackground = true;
+
+            var opciones = new BuildPlayerOptions
+            {
+                scenes = new[] { "Assets/Scenes/Museo.unity" },
+                locationPathName = Salida,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None,
+            };
+            if (Directory.Exists(Salida)) Directory.Delete(Salida, true);
+            BuildReport r = BuildPipeline.BuildPlayer(opciones);
+            string msg = $"Resultado: {r.summary.result}, tamaño {r.summary.totalSize / 1048576f:F1} MB, " +
+                         $"errores {r.summary.totalErrors}, tiempo {r.summary.totalTime}";
+            Debug.Log(msg);
+            if (Application.isBatchMode && r.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+            return msg;
+        }
+    }
+}

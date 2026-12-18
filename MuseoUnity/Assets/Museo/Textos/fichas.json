@@ -1,0 +1,84 @@
+{
+  "fichas": [
+    {
+      "nombre": "Lanzon",
+      "titulo": "Lanzón Monolítico",
+      "cultura": "Chavín",
+      "periodo": "Período Formativo, c. 900–500 a. C.",
+      "material": "Granito tallado en bajorrelieve",
+      "medidas": "4,54 m de alto",
+      "descripcion": "Bloque de granito alargado, con la forma de una lanza o un cuchillo ceremonial que le da nombre. En él está tallado un ser de rasgos humanos y felinos: boca con grandes colmillos, cabellos y cinturón que terminan en cabezas de serpiente, y garras en manos y pies. Tiene un brazo levantado y el otro hacia abajo, un gesto que suele interpretarse como el equilibrio entre fuerzas opuestas.",
+      "historia": "Se conserva en su lugar original, en el centro de una galería subterránea en forma de cruz del Templo Antiguo de Chavín de Huántar (Áncash). Los peregrinos llegaban a él a oscuras, por pasadizos estrechos, y se cree que funcionaba como un oráculo: su extremo superior encaja en una abertura del techo que comunica con el nivel de arriba. Fue la principal imagen de culto de Chavín, un centro religioso cuya influencia se extendió por buena parte de los Andes. El sitio es Patrimonio de la Humanidad desde 1985."
+    },
+    {
+      "nombre": "CabezaClava",
+      "titulo": "Cabeza clava",
+      "cultura": "Chavín",
+      "periodo": "Período Formativo, c. 900–200 a. C.",
+      "material": "Piedra tallada",
+      "medidas": "44 × 49 cm la cabeza; 96 cm con la espiga",
+      "descripcion": "Cabeza esculpida con una larga espiga en la parte posterior, que servía para empotrarla en los muros del templo de modo que solo el rostro quedara a la vista. Las cabezas clavas combinan rasgos humanos y animales: ojos muy abiertos, arrugas profundas y, en muchas de ellas, colmillos de felino o picos de ave.",
+      "historia": "Decenas de estas cabezas formaban hileras en las fachadas de Chavín de Huántar. Una interpretación muy difundida sostiene que, vistas en secuencia, muestran la transformación de un sacerdote en un ser sobrenatural bajo el efecto de plantas sagradas como el cactus San Pedro; algunas tienen secreciones nasales asociadas a ese trance. Hoy solo una permanece en su lugar original; la mayoría se conserva en el Museo Nacional Chavín."
+    },
+    {
+      "nombre": "BotellaNasca",
+      "titulo": "Botella de cerámica",
+      "cultura": "Nasca",
+      "periodo": "c. 100 a. C. – 700 d. C.",
+      "material": "Cerámica pintada con engobes y pulida",
+      "medidas": "18 cm de alto",
+      "descripcion": "Botella de la costa sur del Perú. Los alfareros nasca pintaban sus vasijas con engobes, arcillas líquidas de distintos colores, antes de la cocción, y después las pulían. Así lograron superficies lisas y brillantes y una de las paletas más ricas de la América antigua, con más de diez tonos.",
+      "historia": "La cultura Nasca floreció en los valles desérticos de la actual región de Ica. Es famosa por las líneas y figuras trazadas en la pampa, visibles desde lo alto, y por los puquios, acueductos subterráneos que se le atribuyen y que aún llevan agua. Las aves, peces, felinos y seres míticos de su cerámica reaparecen en sus textiles y en sus geoglifos."
+    },
+    {
+      "nombre": "BotellaSilbadora",
+      "titulo": "Botella silbadora de doble cuerpo",
+      "cultura": "Moche",
+      "periodo": "c. 100 – 800 d. C.",
+      "material": "Cerámica moldeada",
+      "medidas": "20 cm de alto",
+      "descripcion": "Botella formada por dos cámaras unidas en la base. Cuando el líquido pasa de una cámara a la otra, o cuando se sopla por el pico, el aire es empujado a través de un silbato oculto en la figura y produce un sonido. En las piezas de este tipo la figura suele ser un ave, como un loro.",
+      "historia": "Los moche, o mochicas, ocuparon los valles de la costa norte del Perú entre los siglos I y VIII. Fueron grandes alfareros: usaban moldes para producir piezas en serie y representaron con notable realismo a personas, animales, plantas y ceremonias. Las botellas silbadoras muestran su gusto por unir forma, sonido y uso ritual en un mismo objeto."
+    },
+    {
+      "nombre": "VasijaAntropomorfa",
+      "titulo": "Vasija antropomorfa",
+      "cultura": "Moche",
+      "periodo": "c. 100 – 800 d. C.",
+      "material": "Cerámica moldeada",
+      "medidas": "23,4 cm de alto",
+      "descripcion": "Vasija con la forma de un personaje sentado. La cerámica moche retrata a las personas con mucho detalle: tocados, orejeras, pintura facial y vestimenta indicaban el rango, el oficio o el papel ceremonial de quien aparece representado.",
+      "historia": "Esta pieza se conserva en el Museo Nacional de Historia Natural de Chile. Las vasijas escultóricas moche acompañaban a los difuntos en sus tumbas, como en la del Señor de Sipán, descubierta en 1987 en Lambayeque. Son una de las principales fuentes para saber cómo vivían, vestían y creían los pueblos de la costa norte."
+    },
+    {
+      "nombre": "VasijaJineteLlama",
+      "titulo": "Vasija con jinete sobre una llama",
+      "cultura": "Moche",
+      "periodo": "c. 100 – 800 d. C.",
+      "material": "Cerámica moldeada",
+      "medidas": "22 cm de alto",
+      "descripcion": "Vasija escultórica que muestra a un personaje sentado sobre el lomo de una llama. Como la llama no se usaba como montura, la escena se entiende más como una imagen simbólica o ceremonial que como una escena cotidiana.",
+      "historia": "La llama fue el principal animal de carga de los Andes: llevaba productos entre la sierra y la costa en largas caravanas y además daba lana, carne y abono. Su presencia en la cerámica moche refleja la importancia de esos intercambios. Esta pieza pertenece a la colección americanista de la Universidad de Bonn (Alemania), de donde proviene su escaneo en 3D."
+    },
+    {
+      "nombre": "CantaroChimuInca",
+      "titulo": "Cántaro Chimú-Inca",
+      "cultura": "Chimú-Inca",
+      "periodo": "c. 1470 – 1532 d. C.",
+      "material": "Cerámica",
+      "medidas": "23 cm de alto",
+      "descripcion": "Cántaro que reúne dos tradiciones: la técnica de los alfareros chimú de la costa norte y formas o diseños introducidos por los incas después de conquistar el reino Chimú, hacia 1470. Este estilo mixto es una huella material de la integración de la costa norte al Tahuantinsuyo.",
+      "historia": "El reino Chimú (c. 900–1470 d. C.) tuvo su capital en Chan Chan, cerca de la actual Trujillo, la mayor ciudad de barro de la América precolombina. Al incorporarlo a su imperio, los incas llevaron a muchos orfebres y alfareros chimú al Cusco. La cerámica chimú es conocida por su color negro brillante, logrado al cocer las piezas en hornos con poco oxígeno."
+    },
+    {
+      "nombre": "AribaloInca",
+      "titulo": "Aríbalo de cerámica",
+      "cultura": "Inca",
+      "periodo": "c. 1400 – 1532 d. C.",
+      "material": "Cerámica pintada",
+      "medidas": "22 cm de alto",
+      "descripcion": "Vasija de cuello largo y borde abierto, cuerpo ovoide y base cónica. Tiene dos asas a los costados y un pequeño saliente en el hombro, por donde pasaba una cuerda para cargarla a la espalda. Suele decorarse con diseños geométricos en rojo, negro y crema.",
+      "historia": "Es la forma más característica de la alfarería inca. Los europeos la llamaron «aríbalo» por su parecido con un vaso griego; en quechua se llama urpu. Servía para guardar y transportar chicha de maíz, bebida central en las fiestas y en los lazos de reciprocidad que sostenían al Tahuantinsuyo. Se han hallado aríbalos en todo el territorio del imperio, de Ecuador a Chile y Argentina."
+    }
+  ]
+}

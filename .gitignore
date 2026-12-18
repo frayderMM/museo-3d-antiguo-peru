@@ -1,0 +1,47 @@
+# ---- Unity (MuseoUnity/) ----
+MuseoUnity/[Ll]ibrary/
+MuseoUnity/[Tt]emp/
+MuseoUnity/[Oo]bj/
+MuseoUnity/[Ll]ogs/
+MuseoUnity/[Bb]uild/
+MuseoUnity/[Bb]uilds/
+MuseoUnity/Data/
+MuseoUnity/[Uu]ser[Ss]ettings/
+MuseoUnity/[Mm]emoryCaptures/
+MuseoUnity/[Rr]ecordings/
+MuseoUnity/Assets/Plugins/Editor/JetBrains*
+MuseoUnity/.vs/
+MuseoUnity/.vscode/
+MuseoUnity/.idea/
+MuseoUnity/*.csproj
+MuseoUnity/*.sln
+MuseoUnity/*.slnx
+MuseoUnity/*.user
+MuseoUnity/*.pidb
+MuseoUnity/*.booproj
+MuseoUnity/*.svd
+MuseoUnity/*.pdb
+MuseoUnity/*.mdb
+MuseoUnity/*.opendb
+MuseoUnity/*.VC.db
+MuseoUnity/sysinfo.txt
+MuseoUnity/crashlytics-build.properties
+
+# Scripts de prueba y capturas del agente
+MuseoUnity/AgentScripts/
+MuseoUnity/Screenshots/
+
+# ---- Descargas sueltas de Mixamo (copiadas a MuseoUnity/Assets/Museo/Personaje/Humano) ----
+/*.fbx
+
+# ---- Herramientas del editor ----
+.github/modernize/
+.vs/
+.vscode/
+__pycache__/
+*.pyc
+
+# ---- Sistema ----
+Thumbs.db
+Desktop.ini
+.DS_Store

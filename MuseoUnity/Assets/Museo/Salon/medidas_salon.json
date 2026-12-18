@@ -1,0 +1,41 @@
+{
+  "escala": 18.0,
+  "radio_interior_m": 6.090799162290665,
+  "altura_techo_rotonda_m": null,
+  "altura_muro_min_m": 5.480353832244873,
+  "losa_z_ini_m": 7.6,
+  "losa_z_fin_m": 8.0,
+  "losa_radio_m": 7.190799162290665,
+  "muro_reconstruido_grados": [
+    280,
+    378
+  ],
+  "oculo_centro_m": [
+    -0.23300627659493806,
+    1.0982187788557087
+  ],
+  "oculo_radio_m": 2.0287814666880566,
+  "puerta_alto_m": 3.564699500799179,
+  "puerta_ancho_m": 2.2394040673971176,
+  "puerta_x_m": [
+    -1.3839666232787977,
+    0.8554374441183197
+  ],
+  "umbral_sobre_piso_m": 0.4867117702960968,
+  "vestibulo_borde_y_m": -7.455267260305973,
+  "entrada_y_m": -10.803267260305974,
+  "limites_min_m": [
+    -7.436115264892578,
+    -10.803173065185547,
+    -0.40738052129745483
+  ],
+  "limites_max_m": [
+    7.123120307922363,
+    7.197093963623047,
+    8.380343437194824
+  ],
+  "texturas": {
+    "albedo": "Salon_albedo.png"
+  },
+  "nota_ejes": "Coordenadas Blender (Z arriba, entrada hacia -Y)."
+}
