@@ -2,6 +2,8 @@
 
 Museo virtual explorable en tercera persona, hecho en Unity y jugable en el navegador (WebGL). Una rotonda de piedra reúne ocho piezas arqueológicas escaneadas en 3D, de las culturas Chavín, Nasca, Moche, Chimú e Inca. Cada pieza se puede examinar de cerca junto a su ficha histórica.
 
+**▶ Visitar el museo:** https://fraydermm.github.io/museo-3d-antiguo-peru/ (se recomienda una computadora; la primera carga baja unos 48 MB)
+
 ## Controles
 
 | Acción | Tecla |
@@ -26,7 +28,7 @@ Museo virtual explorable en tercera persona, hecho en Unity y jugable en el nave
 
 1. Instala [Git LFS](https://git-lfs.com) antes de clonar. Los modelos, las texturas y las fuentes se guardan con LFS.
 2. Abre `MuseoUnity/` con Unity 6000.5.9f1 y luego la escena `Assets/Scenes/Museo.unity`.
-3. Para verlo en el navegador, compila para la web y sirve `MuseoUnity/Build/Web` con un servidor HTTP. No funciona abriendo el `index.html` directamente.
+3. Para verlo en el navegador, compila con **Museo ▸ Compilar para la web**. El build queda en `MuseoUnity/Build/Web` y se copia también a `docs/`, que es la carpeta que publica GitHub Pages. Para actualizar el sitio basta con hacer commit y push. Localmente hay que servirlo con un servidor HTTP: no funciona abriendo el `index.html` directamente.
 
 ## Créditos
 

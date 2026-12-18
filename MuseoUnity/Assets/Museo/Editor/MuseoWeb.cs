@@ -40,9 +40,27 @@ namespace Museo.EditorTools
             BuildReport r = BuildPipeline.BuildPlayer(opciones);
             string msg = $"Resultado: {r.summary.result}, tamaño {r.summary.totalSize / 1048576f:F1} MB, " +
                          $"errores {r.summary.totalErrors}, tiempo {r.summary.totalTime}";
+            if (r.summary.result == BuildResult.Succeeded) msg += "\n" + CopiarAPages();
             Debug.Log(msg);
             if (Application.isBatchMode && r.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
             return msg;
+        }
+
+        /// Copia el build a la carpeta docs/ de la raíz del repositorio, que es la que
+        /// publica GitHub Pages (rama main, carpeta /docs). Para publicar: commit y push.
+        public const string CarpetaPages = "../docs";
+
+        public static string CopiarAPages()
+        {
+            if (Directory.Exists(CarpetaPages)) Directory.Delete(CarpetaPages, true);
+            foreach (var origen in Directory.GetFiles(Salida, "*", SearchOption.AllDirectories))
+            {
+                string destino = Path.Combine(CarpetaPages, Path.GetRelativePath(Salida, origen));
+                Directory.CreateDirectory(Path.GetDirectoryName(destino));
+                File.Copy(origen, destino);
+            }
+            File.WriteAllText(Path.Combine(CarpetaPages, ".nojekyll"), ""); // servir los archivos tal cual
+            return "Copiado a " + Path.GetFullPath(CarpetaPages) + " (GitHub Pages)";
         }
     }
 }
