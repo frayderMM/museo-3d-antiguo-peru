@@ -24,7 +24,9 @@ namespace Museo.EditorTools
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.dataCaching = true;
             PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.None;
-            PlayerSettings.WebGL.template = "APPLICATION:Default";
+            // pantalla de inicio propia: Assets/WebGLTemplates/Museo (fondo, logo y barra de carga)
+            PlayerSettings.WebGL.template = "PROJECT:Museo";
+            PlayerSettings.SplashScreen.show = false;
             PlayerSettings.defaultWebScreenWidth = 1280;
             PlayerSettings.defaultWebScreenHeight = 720;
             PlayerSettings.runInBackground = true;

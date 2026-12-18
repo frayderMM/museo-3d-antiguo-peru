@@ -1,54 +1,94 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Museo Digital del Antiguo Perú</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Museo Digital del Antiguo Perú</title>
+    <meta name="description" content="Museo virtual 3D de las culturas del antiguo Perú: Chavín, Nasca, Moche, Chimú e Inca.">
+    <meta name="theme-color" content="#1a0d06">
+    <link rel="icon" href="TemplateData/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="TemplateData/icono-64.png">
+    <link rel="apple-touch-icon" href="TemplateData/icono-180.png">
+    <link rel="preload" href="TemplateData/fondo.jpg" as="image">
+    <link rel="preload" href="TemplateData/Cinzel-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=1280 height=720 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <!-- Pantalla de inicio y carga -->
+    <section id="inicio" aria-live="polite">
+      <div class="fondo"></div>
+      <div class="velo"></div>
+
+      <main class="centro">
+        <img class="logo" src="TemplateData/logo.png" alt="Logo del museo: pirámide escalonada con una vasija">
+        <h1>
+          <span class="linea1">Museo Digital</span>
+          <span class="linea2">del Antiguo Perú</span>
+        </h1>
+        <p class="culturas">Chavín <i>◆</i> Nasca <i>◆</i> Moche <i>◆</i> Chimú <i>◆</i> Inca</p>
+
+        <div class="carga" id="carga">
+          <div class="barra"><div class="relleno" id="relleno"></div></div>
+          <p class="estado"><span id="estado">Abriendo las puertas del museo…</span><span id="porcentaje">0%</span></p>
         </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Museo Digital del Antiguo Perú</div>
-      </div>
-    </div>
+
+        <button id="entrar" class="entrar" hidden>Entrar al museo</button>
+
+        <ul class="controles">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar</li>
+          <li><kbd>Shift</kbd> correr</li>
+          <li><kbd>Clic</kbd> mirar alrededor</li>
+          <li><kbd>E</kbd> examinar una pieza</li>
+        </ul>
+      </main>
+
+      <footer class="pie">
+        <span id="nota-movil" hidden>Esta experiencia está pensada para computadora con teclado y ratón.</span>
+        <span>Proyecto de investigación · ESAN · 2026</span>
+      </footer>
+    </section>
+
+    <div id="aviso" role="alert"></div>
+    <button id="pantalla-completa" class="pantalla-completa" title="Pantalla completa" aria-label="Pantalla completa" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+
     <script>
       var canvas = document.querySelector("#unity-canvas");
+      var inicio = document.querySelector("#inicio");
+      var relleno = document.querySelector("#relleno");
+      var estado = document.querySelector("#estado");
+      var porcentaje = document.querySelector("#porcentaje");
+      var botonEntrar = document.querySelector("#entrar");
+      var botonPantalla = document.querySelector("#pantalla-completa");
+      var esMovil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (esMovil) document.querySelector("#nota-movil").hidden = false;
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
+      // Avisos de Unity: los errores quedan fijos; los avisos se van solos
       function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
+        var caja = document.querySelector("#aviso");
+        var div = document.createElement("div");
+        div.className = "mensaje " + (type || "info");
         div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+        caja.appendChild(div);
+        if (type != "error") setTimeout(function () { div.remove(); }, 6000);
+      }
+
+      // Mensajes de carga según el avance
+      var etapas = [
+        [0.00, "Abriendo las puertas del museo…"],
+        [0.25, "Colocando las piezas en sus pedestales…"],
+        [0.55, "Limpiando el polvo de la cerámica…"],
+        [0.80, "Encendiendo las luces de la rotonda…"],
+        [0.92, "Últimos detalles…"]
+      ];
+      function mostrarAvance(p) {
+        relleno.style.width = (100 * p).toFixed(1) + "%";
+        porcentaje.textContent = Math.floor(100 * p) + "%";
+        for (var i = etapas.length - 1; i >= 0; i--)
+          if (p >= etapas[i][0]) { estado.textContent = etapas[i][1]; break; }
       }
 
       var buildUrl = "Build";
@@ -63,71 +103,35 @@
         productName: "Museo Digital del Antiguo Perú",
         productVersion: "0.1.0",
         showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
+        // en pantallas de alta densidad se limita la resolución para mantener la fluidez
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
-      }
-
-      document.querySelector("#unity-loading-bar").style.display = "block";
 
       var script = document.createElement("script");
       script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
+      script.onload = function () {
+        createUnityInstance(canvas, config, mostrarAvance).then(function (unityInstance) {
+          mostrarAvance(1);
+          estado.textContent = "El museo está listo";
+          document.querySelector("#carga").classList.add("lista");
+          botonEntrar.hidden = false;
+          botonEntrar.focus();
+          botonEntrar.onclick = function () {
+            inicio.classList.add("saliendo");
+            setTimeout(function () { inicio.remove(); }, 900);
+            botonPantalla.hidden = false;
+            canvas.focus();
+          };
+          botonPantalla.onclick = function () { unityInstance.SetFullscreen(1); };
+        }).catch(function (mensaje) {
+          estado.textContent = "No se pudo abrir el museo";
+          unityShowBanner(mensaje, "error");
+        });
+      };
+      script.onerror = function () {
+        estado.textContent = "No se pudo descargar el museo. Revisa tu conexión y recarga la página.";
+      };
       document.body.appendChild(script);
-
     </script>
   </body>
 </html>

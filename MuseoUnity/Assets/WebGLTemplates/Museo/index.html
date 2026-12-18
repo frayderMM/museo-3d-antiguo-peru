@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <meta name="description" content="Museo virtual 3D de las culturas del antiguo Perú: Chavín, Nasca, Moche, Chimú e Inca.">
+    <meta name="theme-color" content="#1a0d06">
+    <link rel="icon" href="TemplateData/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="TemplateData/icono-64.png">
+    <link rel="apple-touch-icon" href="TemplateData/icono-180.png">
+    <link rel="preload" href="TemplateData/fondo.jpg" as="image">
+    <link rel="preload" href="TemplateData/Cinzel-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="TemplateData/style.css">
+#if SHOW_DIAGNOSTICS
+    <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
+    <script src="<<<TemplateData/diagnostics.js>>>"></script>
+#endif
+#if DEVELOPMENT_PLAYER
+    <script src="<<<TemplateData/profiler.js>>>"></script>
+#endif
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <!-- Pantalla de inicio y carga -->
+    <section id="inicio" aria-live="polite">
+      <div class="fondo"></div>
+      <div class="velo"></div>
+
+      <main class="centro">
+        <img class="logo" src="TemplateData/logo.png" alt="Logo del museo: pirámide escalonada con una vasija">
+        <h1>
+          <span class="linea1">Museo Digital</span>
+          <span class="linea2">del Antiguo Perú</span>
+        </h1>
+        <p class="culturas">Chavín <i>◆</i> Nasca <i>◆</i> Moche <i>◆</i> Chimú <i>◆</i> Inca</p>
+
+        <div class="carga" id="carga">
+          <div class="barra"><div class="relleno" id="relleno"></div></div>
+          <p class="estado"><span id="estado">Abriendo las puertas del museo…</span><span id="porcentaje">0%</span></p>
+        </div>
+
+        <button id="entrar" class="entrar" hidden>Entrar al museo</button>
+
+        <ul class="controles">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar</li>
+          <li><kbd>Shift</kbd> correr</li>
+          <li><kbd>Clic</kbd> mirar alrededor</li>
+          <li><kbd>E</kbd> examinar una pieza</li>
+        </ul>
+      </main>
+
+      <footer class="pie">
+        <span id="nota-movil" hidden>Esta experiencia está pensada para computadora con teclado y ratón.</span>
+        <span>Proyecto de investigación · ESAN · 2026</span>
+      </footer>
+    </section>
+
+    <div id="aviso" role="alert"></div>
+    <button id="pantalla-completa" class="pantalla-completa" title="Pantalla completa" aria-label="Pantalla completa" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var inicio = document.querySelector("#inicio");
+      var relleno = document.querySelector("#relleno");
+      var estado = document.querySelector("#estado");
+      var porcentaje = document.querySelector("#porcentaje");
+      var botonEntrar = document.querySelector("#entrar");
+      var botonPantalla = document.querySelector("#pantalla-completa");
+      var esMovil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (esMovil) document.querySelector("#nota-movil").hidden = false;
+
+      // Avisos de Unity: los errores quedan fijos; los avisos se van solos
+      function unityShowBanner(msg, type) {
+        var caja = document.querySelector("#aviso");
+        var div = document.createElement("div");
+        div.className = "mensaje " + (type || "info");
+        div.innerHTML = msg;
+        caja.appendChild(div);
+        if (type != "error") setTimeout(function () { div.remove(); }, 6000);
+      }
+
+      // Mensajes de carga según el avance
+      var etapas = [
+        [0.00, "Abriendo las puertas del museo…"],
+        [0.25, "Colocando las piezas en sus pedestales…"],
+        [0.55, "Limpiando el polvo de la cerámica…"],
+        [0.80, "Encendiendo las luces de la rotonda…"],
+        [0.92, "Últimos detalles…"]
+      ];
+      function mostrarAvance(p) {
+        relleno.style.width = (100 * p).toFixed(1) + "%";
+        porcentaje.textContent = Math.floor(100 * p) + "%";
+        for (var i = etapas.length - 1; i >= 0; i--)
+          if (p >= etapas[i][0]) { estado.textContent = etapas[i][1]; break; }
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: unityShowBanner,
+        // en pantallas de alta densidad se limita la resolución para mantener la fluidez
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      };
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = function () {
+        createUnityInstance(canvas, config, mostrarAvance).then(function (unityInstance) {
+          mostrarAvance(1);
+          estado.textContent = "El museo está listo";
+          document.querySelector("#carga").classList.add("lista");
+          botonEntrar.hidden = false;
+          botonEntrar.focus();
+          botonEntrar.onclick = function () {
+            inicio.classList.add("saliendo");
+            setTimeout(function () { inicio.remove(); }, 900);
+            botonPantalla.hidden = false;
+            canvas.focus();
+          };
+          botonPantalla.onclick = function () { unityInstance.SetFullscreen(1); };
+#if SHOW_DIAGNOSTICS
+          window.unityInstance = unityInstance; // para el panel de diagnóstico
+#endif
+        }).catch(function (mensaje) {
+          estado.textContent = "No se pudo abrir el museo";
+          unityShowBanner(mensaje, "error");
+        });
+      };
+      script.onerror = function () {
+        estado.textContent = "No se pudo descargar el museo. Revisa tu conexión y recarga la página.";
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
